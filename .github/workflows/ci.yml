@@ -1,0 +1,23 @@
+name: Network CI
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clone repository
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: sudo apt update && sudo apt install -y build-essential
+
+      - name: Check GCC version
+        run: gcc --version
+
+      - name: Success message
+        run: echo "CI pipeline is working"
