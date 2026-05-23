@@ -1,23 +1,31 @@
-name: Network CI
+name: Network42 CI LAB
 
 on:
   push:
-    branches:
-      - main
+  pull_request:
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Clone repository
+      - name: Checkout lab
         uses: actions/checkout@v5
 
-      - name: Install build tools
-        run: sudo apt update && sudo apt install -y build-essential
+      - name: Setup
+        run: bash scripts/setup.sh
 
-      - name: Check GCC version
-        run: gcc --version
+      - name: Clone ft_ping
+        run: git clone https://github.com/ertrignau/ft_ping.git
 
-      - name: Success message
-        run: make
+      - name: Build
+        run: bash scripts/build.sh
+
+      - name: Parsing tests
+        run: bash scripts/test_parsing.sh
+
+      - name: Network tests
+        run: bash scripts/test_network.sh
+
+      - name: Memory tests
+        run: bash scripts/test_memory.sh
