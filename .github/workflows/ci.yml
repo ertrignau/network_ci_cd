@@ -12,8 +12,8 @@ jobs:
       - name: Checkout lab
         uses: actions/checkout@v5
 
-      - name: Setup
-        run: bash scripts/setup.sh
+      # - name: Setup
+      #   run: bash scripts/setup.sh
 
       - name: Clone ft_ping
         run: git clone https://github.com/ertrignau/ft_ping.git
