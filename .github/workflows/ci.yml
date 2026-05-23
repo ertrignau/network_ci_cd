@@ -11,7 +11,7 @@ jobs:
 
     steps:
       - name: Clone repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Install build tools
         run: sudo apt update && sudo apt install -y build-essential
@@ -20,4 +20,4 @@ jobs:
         run: gcc --version
 
       - name: Success message
-        run: echo "CI pipeline is working"
+        run: make
